@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLAZER</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<div class="wrapper">
+    <header class="top-nav">
+        <div class="menu-icon">≡</div>
+        <button class="flash-btn">⚡ купить Flash ⚡</button>
+        <div class="user-icon">👤</div>
+    </header>
+
+    <main class="content">
+        <h1 class="logo">BLAZER</h1>
+        <div class="welcome-box">Привет, <br> ну что ж начнем ⚡</div>
+    </main>
+
+    <footer class="input-panel">
+        <div class="main-input">
+            <span class="plus-icon">+</span>
+            <input type="text" placeholder="Напиши что-нибудь...">
+            <span class="mic-icon">🎤</span>
+        </div>
+        <div class="mode-switcher">
+            <button class="mode-btn">Краткий ответ</button>
+            <button class="mode-btn">Расширенный ответ</button>
+        </div>
+    </footer>
+</div>
+
+</body><script>
+    let tg = window.Telegram.WebApp;
+    tg.ready();
+
+    function sendData(mode) {
+        tg.sendData(JSON.stringify({
+            "action": mode,
+            "text": document.querySelector('input').value
+        }));
+    }
+
+    document.querySelectorAll('.mode-btn')[0].onclick = () => sendData('short');
+    document.querySelectorAll('.mode-btn')[1].onclick = () => sendData('long');
+</script>
+</html>
